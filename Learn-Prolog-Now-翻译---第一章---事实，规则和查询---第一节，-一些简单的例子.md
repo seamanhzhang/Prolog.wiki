@@ -20,7 +20,6 @@
 ##Knowledge Base 1
 
 > Knowledge Base 1 （KB1）只是一些简单事实的集合。事实是指无条件为真的一些事物、状态或者关系。比如：我们可以定义Mia，Jody和Yolanda是女士，Jody在弹吉他，然后有一个聚会，在Prolog中,可以通过下面5个事实进行定义：（注意每个事实的定义都是使用英文字符的句号作为结束标识符）
-
     woman(mia).
     woman(jody). 
     woman(yolanda).
