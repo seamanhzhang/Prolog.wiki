@@ -1,4 +1,8 @@
-> **该系列文章是网上的Prolog学习资料：www.learnprolognow.org的中文翻译。希望能够通过翻译此学习资料，达到两个目的：第一、系统学习prolog的知识；第二、提升英文文章理解和翻译能力。**
+**该系列文章是网上的Prolog学习资料：www.learnprolognow.org的中文翻译。希望能够通过翻译此学习资料，达到两个目的：**
+
+**1. 系统学习prolog的知识；**
+
+**2. 提升英文文章理解和翻译能力。**
 
 ## 内容提要：
 
@@ -36,3 +40,35 @@
 > Prolog会回答：true
 
 > 因为在KB1中明确地定义了women(mia)的事实，所以Prolog的答案是true。注意，在实际使用Prolog查询的时候，我们不需要显式输入?-，这个Prolog（可能不同的Prolog解释器会略有不同）是待输入符号。在查询语句的最后，一定要输入英文句号作为结束符，如果没有输入，那么Prolog不会执行查询操作，而是一直等待。
+
+> 类似地，我们可以通过下面的查询语句问Prolog，jody是否弹吉他：
+
+    ?- playsAirGuitar(jody).
+
+> Prolog同样会问答：true，因为这也是KB1中的一个事实。但是，如果我们尝试问Mia是否弹吉他：
+
+    ?- playsAirGuitar(mia). 
+
+> Prolog会回答：false，因为这不是KB1中的事实，而且KB1很简单，其他事实也不能推导出这个结论，所以Prolog认为playsAirGuitar(mia)在KB1中不能成立。
+
+> 下面是两个重要的例子。首先，如果我们这样查询：
+
+    ?- playsAirGuitar(vincent).
+
+>  Prolog又会回答false。为什么？因为这个查询中提及的vincent这个人，在KB1中没有与之相关的任何信息，所以Prolog认为KB1中不能推导出关于他的任何其他信息。
+
+> 类似的，如果我们这样查询：
+
+    ?- tatooed(jody).
+
+> Prolog同样会回答false。为什么？因为这个查询中提及的tatooed这个属性，在KB1中没有与之相关的任何信息，所以Prolog认为不能推导出这个属性相关的任何其他信息。
+
+> 无需多说，我们可以查询关注的属性，比如：
+
+    ?- party.
+
+> Prolog会回答true。如果我们查询：
+
+    ?- rockConcert.
+
+> Prolog会回答false，和我们的期望是一致的。
