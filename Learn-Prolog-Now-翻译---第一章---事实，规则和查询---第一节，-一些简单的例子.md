@@ -72,3 +72,47 @@
     ?- rockConcert.
 
 > Prolog会回答false，和我们的期望是一致的。
+
+##Knowledge Base 2
+
+> 下面是KB2，我们的第二个知识库的定义：
+  
+    happy(yolanda).
+    listen2Music(mia).
+    listen2Music(yolanda) :- happy(yolanda).
+    playsAirGuitar(mia) :- listen2Music(mia).
+    playsAirGuitar(yolanda) :- listen2Music(yolanda).
+
+> 在KB2中，有两个事实：listen2Music(mia)和happy(yolanda)，剩下的三个都是规则。Prolog中的规则是有条件为真的一些事物、状态或者关系。比如规则一可以这么理解：Yolanda听音乐如果Yolanda很高兴，最后一个规则可以这么理解：Yolanda弹吉他如果Yolanda听音乐。更抽象地理解，符号:-理解为“如果”，或者“以什么为前提”。在:-左边的部分是规则的头部，在:-右边的部分是规则的主干，所以规则可以这么理解：如果一个规则的主干为真，那么这个规则的头部也为真。所以，以下是Prolog规则运用的要点：
+
+> 如果知识库包括了一个规则，head :- body，并且Prolog知道在知识库中，body部分为真，那么Prolog就能够推导head为真。推导的基础步骤称为假言推理（modus ponens）。
+
+> 让我们继续看具体的例子，如果我们查询Mia是否弹吉他：
+
+    ?- playsAirGuitar(mia).
+
+> Prolog会回答true，为什么？毕竟在KB2中，playsAirGuitar(mia)不是一个事实，但是可以找到关于它的一个规则：
+
+    playsAirGuitar(mia) :- listen2Music(mia).
+
+> 可以明确知道，KB2中包含了listen2Music(mia)的事实。所以Prolog可以使用规则的假言推理推导出playsAirGuitar(mia)为真。
+
+> 下面另外一个例子显示，Prolog可以使用假言推理链，如果我们查询：
+
+    ?- playsAirGuitar(yolanda).
+
+> Prolog会回答true，为什么？首先，通过使用happy(yolanda)的事实，及其相关的规则：
+
+    listen2Music(yolanda) :- happy(yolanda).
+
+> Prolog可以推导出一个新的事实：listen2Music(yolanda)。这个新事实在知识库中是隐式存在的（通过推导得出），但是，Prolog可以像使用显式的事实一样使用它。接下来，通过这个推导的事实及其规则：
+
+    playsAirGuitar(yolanda) :- listen2Music(yolanda).
+
+> Prolog可以推导中新的事实：playsAirGuitar(yolanda)，即我们的查询结果为真。总结一下：一个假言推理的任何事实，可以用作其他规则的输入，通过链接的方式，将所有的假言推理应用组合起来，Prolog就可以从知识库包含的事实和规则中推导出任何符合逻辑的信息。
+
+> 在知识库中的事实和规则统称为子句（clauses）。所以KB2包括了5个子句，其中有3个规则和2个事实。另外一种看待KB2的方式可以这么说，它是由3个谓词（predicates）（或者称为procedures）组成，三个谓词是：listen2Music，happy，playsAirtGuitar。（谓词和之前出现的属性是相同的含义，为了统一，今后统一使用谓词）
+
+> 其中happy谓词由一个独立的子句（一个事实）组成。listen2Music和playsAirGuitar谓词分别由两个子句（listen2Music两个子句一个是事实，另外一个是规则；playsAirGuitar两个子句都是规则）组成。可以认为Prolog编程就是由谓词构成的。本质上来说，谓词的概念很重要，编程中各种子句都是关于谓词代表的含义及其推导的含义。
+
+> 还有一点可以提及的是，我们可以把事实看着没有主干的规则，即我们可以认为事实是无论任何条件都成立的规则。
