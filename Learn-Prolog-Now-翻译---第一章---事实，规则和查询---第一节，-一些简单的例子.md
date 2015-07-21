@@ -26,3 +26,5 @@
     woman(yolanda).
     playsAirGuitar(jody).
     party.
+
+> 上面的事实集合就是KB1，是我们第一个关于Prolog编程的例子。注意，上面提及的名字mia，jody，yolanda，她们的women属性（可以先这么理解）和弹吉他，及其聚会，都是小写字母开头，我们稍后会详细解释其中的原因。
