@@ -4,3 +4,9 @@
  给出一些Prolog编程的简单例子；
 
  Prolog的基本结构：事实，规则和查询；
+
+---
+
+## 环境说明
+
+本系列文章使用的Prolog运行环境是：SWI-Prolog，官网地址是：[http://www.swi-prolog.org]。
