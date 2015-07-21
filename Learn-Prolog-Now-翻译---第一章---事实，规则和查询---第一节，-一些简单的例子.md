@@ -9,4 +9,4 @@
 
 ## 环境说明
 
-本系列文章使用的Prolog运行环境是：SWI-Prolog，官网地址是：[http://www.swi-prolog.org]。
+本系列文章使用的Prolog运行环境是：SWI-Prolog，官网地址是[这里](http://www.swi-prolog.org)。
