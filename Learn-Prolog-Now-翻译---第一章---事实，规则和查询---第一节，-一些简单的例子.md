@@ -116,3 +116,67 @@
 > 其中happy谓词由一个独立的子句（一个事实）组成。listen2Music和playsAirGuitar谓词分别由两个子句（listen2Music两个子句一个是事实，另外一个是规则；playsAirGuitar两个子句都是规则）组成。可以认为Prolog编程就是由谓词构成的。本质上来说，谓词的概念很重要，编程中各种子句都是关于谓词代表的含义及其推导的含义。
 
 > 还有一点可以提及的是，我们可以把事实看着没有主干的规则，即我们可以认为事实是无论任何条件都成立的规则。
+
+## Knowledge Base 3
+
+> KB3，我们的第三个知识库，由5个子句组成：
+
+    happy(vincent).
+    listen2Music(butch).
+
+    playsAirGuitar(vincent) :- 
+        listen2Music(vincent),
+        happy(vincent).
+
+    playsAirGuitar(butch) :-
+        happy(butch).
+
+    playsAirGuitar(butch) :-
+        listen2Music(butch).
+
+> KB3中定义了两个事实，happy(vincent)和listen2Music(butch)，及其三个规则。KB3中的定义了三个名字和KB2中一样的谓词（happy，listen2Music，和playsAirGuitar），但是其实现不同，特别是在playsAirGuitar的谓词中引入了一些新的含义。首先，分析这个规则：
+
+    playsAirGuitar(vincent) :-
+        listen2Music(vincent)
+        happy(vincent).
+
+> 其中主干部分有两项，或者说两个目标组成。这里最重要的是英文逗号字符，它分隔了目标listens2Music(vincent)和目标happy(vincent)。这是逻辑与在Prolog中的表现形式。所以，可以这么理解：“Vincent弹吉他如果他听音乐并且他很快乐”。
+
+>所以，如果我们查询：
+
+    ?- playsAirGuitar(vincent).
+
+> Prolog会回答false。这是因为，KB3包含happy(vincent)的事实，但是没有明确地包含listen2Music(vincent)，并且也不能被推导出来。所以KB3只能满足playsAirGuitar(vincent)两个条件之一，所以查询失败，Prolog回答false。
+
+> 顺便提及一下，空格在Prolog中是没有意义的，比如，我们也可以这么书写：
+
+    playsAirGuitar(vincent) :- 
+        happy(vincent),
+            listen2Music(vincent).
+
+> 这个和之前的定义是同样效果。Prolog提供了很高的书写自由度，便于我们书写出可读性高的程序代码。
+
+> 接下来，分析KB3中有相同头部的两个规则：
+
+    playsAirGuitar(butch) :- happy(butch).
+    playsAirGuitar(butch) :- listen2Music(butch).
+
+> 这里表达的意思是，Butch弹吉他如果他听音乐，或者他很高兴。即，多个有相同头部的规则是Prolog中逻辑或的表达方式。所以，如果我们查询：
+
+    ?- playsAirGuitar(butch).
+
+>Prolog会回答true。虽然第一个规则对于这个查询没有作用（因为happy(butch)在KB3中不存在，也不能被推导），但是KB3包含了listen2Music(butch)，所以Prolog可以使用假言推理：
+
+    playsAirGuitar(butch) :- listen2Music(butch).
+
+>推导出playsAirGuitar(butch)为真。
+
+>Prolog中存在另外一种方式表示逻辑或，可以使用如下的定义来替代之前的两个规则：
+
+    playsAirGuitar(butch) :-
+        happy(butch);
+        listen2Music(butch).
+
+> 英文分号字符在Prolog中也表示逻辑或，所以这个单一规则的含义，和之前两个规则的含义是相同的。那么使用多个规则，还是使用英文分号，哪个更好呢？这个需要根据情况来判断。一方面，使用分号会让Prolog代码的可读性变差，但是另一方面，使用分号后规则数量变少，使得处理效率更好。
+
+>在上面的学习中，可以看出Prolog中明确包括了很多逻辑标识，比如，:-表示“如果”；英文字符逗号“,”表示逻辑与；英文字符分号“;”表示逻辑或。而且，我们可以看到标准的逻辑证明规则（假言推理）在Prolog中起到了重要作用。所以，我们可以开始理解，为什么“Prolog”这个名字是“Programming with logic”的简写了，：）。
