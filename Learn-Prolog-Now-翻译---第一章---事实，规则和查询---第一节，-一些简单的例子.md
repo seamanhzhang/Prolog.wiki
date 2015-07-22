@@ -232,3 +232,26 @@
     X = mia
 
 > 能够将变量和知识库中的信息进行合一是Prolog的核心。随着我们的深入学习，我们会发现很多Prolog的有趣思想——但是Prolog能够进行合一并返回变量绑定信息的能力是所有这一切的关键点。
+
+##Knowledge Base 5
+
+> 好的，我们之前介绍了变量，但是仅仅是在查询中使用到。其实变量也可以应用在知识库中。而且只有这样做，我们才能写出真正有用的Prolog程序。下面是一个简单的例子，知识库KB5的定义：
+
+    loves(vincent, mia).
+    loves(marsellus, mia).
+    loves(pumpkin, honey_bunny).
+    loves(honey_bunny, pumpkin).
+
+    jealous(X, Y) :- loves(X, Z), loves(Y, Z).
+
+> KB5包含了4个loves关系的事实和一个规则，这个规则是我们至今定义的最有趣的一个：它包括了三个变量（X，Y，Z），这个规则如何理解？
+
+> 本质上来说，这个规则定义“情敌”的概念。可以这里理解，如果X爱Z，同时Y也爱Z，那么X和Y就是情敌（呵呵，这里的情敌仅仅限于学习，现实情况会复杂的多，：））。关键的一点在于这是一个通用的陈述，其中不涉及具体的人，比如mia，pumpkin等——从某种程度来说，是指世界上的每个人。这就是抽象。
+
+>如果我们进行查询：
+
+    ?- jealous(marsellus, W).
+
+> 这个查询的含义是：是否存在这样的一个人W，他和Marsellus是“情敌”？Vincent就是这个人。如果你检查“情敌”的定义，你可以发现Marsellus和Vincent就是“情敌”，因为他们两个人都爱同样的一个女士，即Mia。所以Prolog会回答：
+
+    W = vincent
