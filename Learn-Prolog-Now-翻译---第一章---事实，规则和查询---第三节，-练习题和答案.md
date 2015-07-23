@@ -55,3 +55,72 @@ and(big(burger), kahuna(burger))，函子是and，元数是2；
 and(big(X), kahuna(X))，函子是and，元数是2；
 
 什么都不是的包括：Butch(boxer)，_and(big(X), kahuna(X))，(Butch kills Vincent)，kills(Butch Vincent)，kills(Butch, Vincent。
+
+---
+
+## 练习题 1.3
+
+在下面的知识库中，事实，规则，子句和谓词分别有多少个？哪些是规则的头部，哪些是对应的目标？
+
+woman(vincent).
+
+woman(mia).
+
+man(jules).
+
+person(X) :- man(X); woman(X).
+
+loves(X, Y) :- father(X, Y).
+
+father(Y, Z) :- man(Y), son(Z, Y).
+
+father(Y, Z) :- man(Y), daughter(Z, Y).
+
+### 我的答案：
+
+事实一共有3个，它们是：
+
+* woman(vincent).
+* woman(mia).
+* man(jules).
+
+规则一共有4个，它们是：
+
+* person(X) :- man(X); woman(X).
+* loves(X, Y) :- father(X, Y).
+* father(Y, Z) :- man(Y), son(Z, Y).
+* father(Y, Z) :- man(Y), daughter(Z, Y).
+
+子句一共有7个，它们是：
+
+  man(X)，woman(X)，father(X, Y)，man(Y)，son(Z, Y)，man(Y)，daughter(Z, Y)
+
+谓词一共有7个，他们是：
+
+  woman，man，person，loves，father，son，daughter；
+
+规则的头部和其包含的目标如下：
+
+<table>
+ <tr>
+  <td>头部</td>
+  <td>包含的目标</td>
+ </tr>
+ <tr>
+  <td>person(X)</td>
+  <td>man(X); Woman(X)</td>
+ </tr>
+ <tr>
+  <td>loves(X, Y)</td>
+  <td>ather(X, Y)</td>
+ </tr>
+ <tr>
+  <td>father(Y, Z)</td>
+  <td>man(Y), son(Z, Y)</td>
+ </tr>
+ <tr>
+  <td>father(Y, Z)</td>
+  <td>man(Y), daughter(Z, Y)</td>
+ </tr>
+</table>
+ 
