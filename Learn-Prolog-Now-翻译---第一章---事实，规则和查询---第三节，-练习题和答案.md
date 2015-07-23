@@ -123,4 +123,63 @@ father(Y, Z) :- man(Y), daughter(Z, Y).
   <td>man(Y), daughter(Z, Y)</td>
  </tr>
 </table>
+
+---
+
+## 练习题 1.4
+
+在Prolog中表达以下的逻辑
+
+1. Butch is a killer
+2. Mia and Marsellus are married
+3. Zed is dead.
+4. Marsellus kills everyone who gives Mia a footmassage.
+5. Mia loves everyone who is a good dancer.
+6. Jules eats anything that is nutritious or tasty.
+
+### 我的答案：
+
+1. killer(butch).
+2. married(mia, marsellus).
+3. dead(zed).
+4. kills(marsellus, X) :- footmassage(X, mia).
+5. loves(mia, X) :- good_dancer(X).
+6. eats(jules, X) :- nutritious(X); tasty(X).
+
+两点个人总结：
+
+1. 如果要将现实中的逻辑或者信息使用Prolog的形式表达，那么函子可能会是动词、名字和形容词，而参数应该是名词或者复杂语句。
+2. 函子、参数序列及其实现组成的谓词逻辑，这个和传统意义上的函数或者方法是有本质区别的：函数和方式有执行过程，有输入和输出；谓词只是知识库中事实和规则的存储方式，通过查询起作用，其本身是没有副作用的。
+
+---
+
+## 练习题 1.5
+
+假设我们有如下的知识库：
+
+    wizard(ron).
+    hasWand(harry).
+    quidditchPlayer(harry).
+    wizard(X) :- hasBroom(X), hasWand(X).
+    hasBroom(X) :- quidditchPlayer(X).
+
+Prolog会针对下面的查询做出怎么样的回答？
+
+1. wizard(ron).
+2. witch(ron).
+3. wizard(hermione).
+4. witch(hermione).
+5. wizard(harry).
+6. wizard(Y).
+7. witch(Y).
+
+### 我的答案：
+
+1. Prolog会回答true，因为这是知识库中直接定义的事实。
+2. Prolog会报错，因为知识库中没有定义关于witch的任何事实和规则。
+3. Prolog会回答false，因为没有直接定义该事实，也不能通过间接推导得出。
+4. Prolog会报错，原因同2。
+5. Prolog会回答true，因为该事实可以通过间接推导得出。
+6. Prolog会回答：Y = ron; Y = harry。
+7. Prolog会报错，原则同2。
  
