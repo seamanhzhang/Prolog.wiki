@@ -31,3 +31,5 @@
     f(_G34), g(_G34), h(_G34).
 
 > 如果使用图形演示，会使得这个过程更加形象，如下：
+
+![](https://github.com/seamanhzhang/Prolog/blob/master/prolog-tran-picture/chap2-pspic1.ps.png)
